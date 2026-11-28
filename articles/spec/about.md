@@ -11,8 +11,5 @@ mostly written in taglish.
 
 ## find me
 
-- [Tiktok](https://www.tiktok.com/@joyoftheorient)
-- [Instagram](https://www.instagram.com/joyoftheorientseas)
-
-##
-a multitude of thanks to Amiya_desi for the wonderful and easy-to-follow tutorial on how to [build a simple blog from scratch](https://blog.sayori.org/en/posts/astro-mizuki-blog-from-zero/)!
+- [Tiktok](https://www.tiktok.com/@joyoftheorient){:target="_blank"}
+- [Instagram](https://www.instagram.com/joyoftheorientseas){:target="_blank"}
