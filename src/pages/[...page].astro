@@ -8,13 +8,32 @@ import { site } from "../site.mjs";
 export const getStaticPaths = (async ({ paginate }) => paginate(await publishedPosts(), { pageSize: 10 })) satisfies GetStaticPaths;
 interface Props { page: Page<CollectionEntry<"posts">>; }
 const { page } = Astro.props;
+
+const categories = [
+  "tarot learning",
+  "antique finds",
+  "ninuno-hunting",
+  "decolonizing",
+  "everyday life",
+];
 ---
 <Base title={page.currentPage > 1 ? `post · page ${page.currentPage}` : undefined}>
-  {page.currentPage === 1 && <section class="intro" aria-labelledby="intro-title">
-    <img src={site.avatar} width="72" height="72" alt={`${site.author}'s profile photo`} />
-    <div><h1 id="intro-title">{site.author}</h1><p>{site.description}</p></div>
-    <aside class="note">{site.note}</aside>
-  </section>}
+  {page.currentPage === 1 && (
+    <>
+      <section class="intro" aria-labelledby="intro-title">
+        <img src={site.avatar} width="72" height="72" alt={`${site.author}'s profile photo`} />
+        <div><h1 id="intro-title">{site.author}</h1><p>{site.description}</p></div>
+        <aside class="note">{site.note}</aside>
+      </section>
+      <nav class="hero-categories" aria-label="Categories">
+        {categories.map((cat) => (
+          <a href={`/archive/?category=${encodeURIComponent(cat)}`}>
+            {cat} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </nav>
+    </>
+  )}
   <div class="section-heading"><h2>{page.currentPage === 1 ? "written recently" : `post · page ${page.currentPage}`}</h2><a href="/archive/">all posts</a></div>
   <PostList posts={page.data} />
   {page.total === 0 && <p>there are no public posts here yet.</p>}
@@ -23,4 +42,28 @@ const { page } = Astro.props;
     <span>{page.currentPage} / {page.lastPage}</span>
     {page.url.next ? <a rel="next" href={page.url.next}>next page</a> : <span />}
   </nav>}
+
+  <style>
+    .hero-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem 1.75rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+
+    .hero-categories a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      text-decoration: none;
+      opacity: 0.85;
+      transition: opacity 0.15s ease;
+    }
+
+    .hero-categories a:hover {
+      opacity: 1;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  </style>
 </Base>
