@@ -1,6 +1,6 @@
 ---
 title: Maligayang Pagdating
-description: i finally have a blog of my own.
+description: i finally have a blog of my own! :)
 published: 2026-11-28
 updated: 2026-11-28
 draft: false
@@ -14,4 +14,4 @@ And it's finally here. :)
 
 ## Something worth remembering
 
-Always have your own domain, your own space in the internet.
+Always have your own domain / your own space in the internet.
