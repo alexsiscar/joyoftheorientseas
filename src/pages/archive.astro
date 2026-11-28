@@ -6,8 +6,15 @@ import { publishedPosts } from "../posts";
 const posts = await publishedPosts();
 const years = [...new Set(posts.map(post => post.data.published.getUTCFullYear()))];
 
+const categoryCounts = new Map<string, number>();
 const tagCounts = new Map<string, number>();
+
 for (const post of posts) {
+  const rawCategory = post.data.category ? String(post.data.category).trim() : "";
+  if (rawCategory) {
+    categoryCounts.set(rawCategory, (categoryCounts.get(rawCategory) ?? 0) + 1);
+  }
+
   for (const rawTag of post.data.tags ?? []) {
     const tag = String(rawTag).trim();
     if (tag) {
@@ -16,7 +23,12 @@ for (const post of posts) {
   }
 }
 
-const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const categories = [...categoryCounts.entries()].sort(
+  (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
+);
+const tags = [...tagCounts.entries()].sort(
+  (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
+);
 ---
 
 <Base title="archive">
@@ -25,31 +37,47 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeC
     <p class="meta">total of {posts.length} posts sa loob ng baul. ☀︎☽</p>
   </header>
 
-  {tags.length > 0 && (
-    <section class="archive-tags" aria-label="Tags">
-      <div class="archive-tags-heading">
-        <span class="archive-tags-bar" aria-hidden="true"></span>
-        <h2>tags</h2>
+  {/* 1. Categories card first */}
+  {categories.length > 0 && (
+    <section class="archive-taxonomy" aria-label="Categories">
+      <div class="archive-taxonomy-heading">
+        <span class="archive-taxonomy-bar" aria-hidden="true"></span>
+        <h2>categories</h2>
       </div>
-      <div class="archive-tags-grid" role="group" aria-label="Filter archive by tag">
-        {tags.map(([tag, count]) => (
-          <button type="button" class="tag-pill" data-tag={tag} aria-pressed="false">
-            <span class="tag-name">{tag}</span>
-            <span class="tag-count">{count}</span>
+      <div class="archive-taxonomy-grid" role="group" aria-label="Filter archive by category">
+        {categories.map(([category, count]) => (
+          <button type="button" class="filter-pill category-pill" data-category={category} aria-pressed="false">
+            <span class="pill-name">{category}</span>
+            <span class="pill-count">{count}</span>
           </button>
         ))}
-        <button type="button" class="tag-clear" id="clear-tag-filter" hidden>
+        <button type="button" class="pill-clear" id="clear-category-filter" hidden>
           show all
         </button>
       </div>
     </section>
   )}
 
-  <!-- #2: Active category banner right above #archive-years -->
-  <p class="meta" id="active-category-banner" hidden>
-    category: <strong id="active-category-name"></strong> ·{" "}
-    <button type="button" id="clear-category-filter" class="tag-clear">show all</button>
-  </p>
+  {/* 2. Tags card second */}
+  {tags.length > 0 && (
+    <section class="archive-taxonomy" aria-label="Tags">
+      <div class="archive-taxonomy-heading">
+        <span class="archive-taxonomy-bar" aria-hidden="true"></span>
+        <h2>tags</h2>
+      </div>
+      <div class="archive-taxonomy-grid" role="group" aria-label="Filter archive by tag">
+        {tags.map(([tag, count]) => (
+          <button type="button" class="filter-pill tag-pill" data-tag={tag} aria-pressed="false">
+            <span class="pill-name">{tag}</span>
+            <span class="pill-count">{count}</span>
+          </button>
+        ))}
+        <button type="button" class="pill-clear" id="clear-tag-filter" hidden>
+          show all
+        </button>
+      </div>
+    </section>
+  )}
 
   <div id="archive-years">
     {years.map(year => (
@@ -59,10 +87,9 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeC
           {posts
             .filter(post => post.data.published.getUTCFullYear() === year)
             .map(post => (
-              <!-- #1: Added data-category attribute to each post item -->
               <div
                 class="archive-post-item"
-                data-category={post.data.category ?? ""}
+                data-category={post.data.category ? String(post.data.category).trim() : ""}
                 data-tags={JSON.stringify((post.data.tags ?? []).map(t => String(t).trim()))}
               >
                 <PostList posts={[post]} />
@@ -73,30 +100,43 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeC
     ))}
   </div>
 
-  <!-- #3: Updated script to read ?category= and combine tag + category filtering -->
   <script>
     const params = new URLSearchParams(window.location.search);
     let activeCategory: string | null = params.get("category");
     let activeTag: string | null = null;
 
-    const pills = [...document.querySelectorAll<HTMLButtonElement>(".tag-pill")];
+    const categoryPills = [...document.querySelectorAll<HTMLButtonElement>(".category-pill")];
+    const tagPills = [...document.querySelectorAll<HTMLButtonElement>(".tag-pill")];
+    const clearCategoryBtn = document.getElementById("clear-category-filter") as HTMLButtonElement | null;
     const clearTagBtn = document.getElementById("clear-tag-filter") as HTMLButtonElement | null;
-    const clearCatBtn = document.getElementById("clear-category-filter") as HTMLButtonElement | null;
-    const catBanner = document.getElementById("active-category-banner");
-    const catName = document.getElementById("active-category-name");
     const postItems = [...document.querySelectorAll<HTMLElement>(".archive-post-item")];
     const yearSections = [...document.querySelectorAll<HTMLElement>(".archive-year-section")];
 
+    function syncUrlCategory() {
+      const url = new URL(window.location.href);
+      if (activeCategory) {
+        url.searchParams.set("category", activeCategory);
+      } else {
+        url.searchParams.delete("category");
+      }
+      window.history.replaceState({}, "", url);
+    }
+
     function applyFilter() {
-      if (catBanner && catName) {
-        catBanner.hidden = !activeCategory;
-        catName.textContent = activeCategory ?? "";
+      for (const pill of categoryPills) {
+        const isSelected = activeCategory !== null && pill.dataset.category === activeCategory;
+        pill.classList.toggle("is-active", isSelected);
+        pill.setAttribute("aria-pressed", String(isSelected));
       }
 
-      for (const pill of pills) {
+      for (const pill of tagPills) {
         const isSelected = activeTag !== null && pill.dataset.tag === activeTag;
         pill.classList.toggle("is-active", isSelected);
         pill.setAttribute("aria-pressed", String(isSelected));
+      }
+
+      if (clearCategoryBtn) {
+        clearCategoryBtn.hidden = activeCategory === null;
       }
 
       if (clearTagBtn) {
@@ -106,9 +146,9 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeC
       for (const item of postItems) {
         const itemTags: string[] = JSON.parse(item.dataset.tags || "[]");
         const itemCategory = item.dataset.category || "";
-        const matchesTag = !activeTag || itemTags.includes(activeTag);
         const matchesCategory = !activeCategory || itemCategory === activeCategory;
-        item.hidden = !(matchesTag && matchesCategory);
+        const matchesTag = !activeTag || itemTags.includes(activeTag);
+        item.hidden = !(matchesCategory && matchesTag);
       }
 
       for (const section of yearSections) {
@@ -117,24 +157,31 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeC
       }
     }
 
-    for (const pill of pills) {
+    for (const pill of categoryPills) {
       pill.addEventListener("click", () => {
-        const clickedTag = pill.dataset.tag ?? null;
-        activeTag = activeTag === clickedTag ? null : clickedTag;
+        const clicked = pill.dataset.category ?? null;
+        activeCategory = activeCategory === clicked ? null : clicked;
+        syncUrlCategory();
         applyFilter();
       });
     }
 
-    clearTagBtn?.addEventListener("click", () => {
-      activeTag = null;
+    for (const pill of tagPills) {
+      pill.addEventListener("click", () => {
+        const clicked = pill.dataset.tag ?? null;
+        activeTag = activeTag === clicked ? null : clicked;
+        applyFilter();
+      });
+    }
+
+    clearCategoryBtn?.addEventListener("click", () => {
+      activeCategory = null;
+      syncUrlCategory();
       applyFilter();
     });
 
-    clearCatBtn?.addEventListener("click", () => {
-      activeCategory = null;
-      const url = new URL(window.location.href);
-      url.searchParams.delete("category");
-      window.history.replaceState({}, "", url);
+    clearTagBtn?.addEventListener("click", () => {
+      activeTag = null;
       applyFilter();
     });
 
@@ -142,23 +189,22 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeC
   </script>
 
   <style>
-    .archive-tags {
-      margin: 1.5rem 0 2rem;
+    .archive-taxonomy {
+      margin: 1.25rem 0 1.5rem;
       padding: 1.15rem 1.25rem;
       border-radius: 0.9rem;
-      border: 1px solid currentColor;
-      border-color: color-mix(in srgb, currentColor 14%, transparent);
+      border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
       background: color-mix(in srgb, currentColor 3%, transparent);
     }
 
-    .archive-tags-heading {
+    .archive-taxonomy-heading {
       display: flex;
       align-items: center;
       gap: 0.55rem;
       margin-bottom: 0.9rem;
     }
 
-    .archive-tags-bar {
+    .archive-taxonomy-bar {
       width: 0.25rem;
       height: 1.1rem;
       border-radius: 999px;
@@ -166,19 +212,19 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeC
       opacity: 0.85;
     }
 
-    .archive-tags-heading h2 {
+    .archive-taxonomy-heading h2 {
       margin: 0;
       font-size: 1.05rem;
     }
 
-    .archive-tags-grid {
+    .archive-taxonomy-grid {
       display: flex;
       flex-wrap: wrap;
       gap: 0.55rem;
     }
 
-    .tag-pill,
-    .tag-clear {
+    .filter-pill,
+    .pill-clear {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
@@ -192,18 +238,18 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeC
       cursor: pointer;
     }
 
-    .tag-pill:hover,
-    .tag-clear:hover {
+    .filter-pill:hover,
+    .pill-clear:hover {
       background: color-mix(in srgb, currentColor 10%, transparent);
     }
 
-    .tag-pill.is-active {
+    .filter-pill.is-active {
       background: currentColor;
       color: var(--bg, #181a16);
       border-color: transparent;
     }
 
-    .tag-count {
+    .pill-count {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -215,11 +261,11 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeC
       background: color-mix(in srgb, currentColor 12%, transparent);
     }
 
-    .tag-pill.is-active .tag-count {
+    .filter-pill.is-active .pill-count {
       background: color-mix(in srgb, currentColor 18%, transparent);
     }
 
-    .tag-clear {
+    .pill-clear {
       padding-inline: 0.75rem;
       opacity: 0.8;
     }
