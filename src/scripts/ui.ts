@@ -2,7 +2,7 @@ export {};
 const menu = document.querySelector<HTMLDetailsElement>("#menu")!;
 const themeButton = document.querySelector<HTMLButtonElement>("#theme")!;
 const themes = ["system", "light", "dark"];
-const labels = ["dapit-hapon ☀︎☽", "araw ☀︎", "gabi ☽"];
+const labels = ["kusang-loob ☀︎☽", "araw ☀︎", "gabi ☽"];
 function themeLabel() {
   themeButton.textContent = `${labels[themes.indexOf(document.documentElement.dataset.theme || "system")]}`;
 }
