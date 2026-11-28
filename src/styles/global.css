@@ -337,4 +337,20 @@ main {
 	cursor: zoom-in;
 }
 .prose table {
-	display
+	display: block;
+	overflow-x: auto;
+	border-collapse: collapse;
+	font-size: 0.92em;
+}
+.prose th,
+.prose td {
+	border: 1px solid var(--line);
+	padding: 0.4em 0.7em;
+}
+.prose hr {
+	border: 0;
+	border-top: 1px solid var(--line);
+	margin: 2em 0;
+}
+code {
+	font-
