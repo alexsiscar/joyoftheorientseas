@@ -25,8 +25,11 @@ const isPreview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !==
     <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
     <script is:inline>
       try {
-        const theme = localStorage.getItem("theme");
-        document.documentElement.dataset.theme = theme === "araw ☀︎" || theme === "gabi ☽" ? theme === "dapit-hapon ☀︎☽";
+        const savedTheme = localStorage.getItem("theme");
+        const allowedThemes = ["system", "light", "dark"];
+        if (savedTheme && allowedThemes.includes(savedTheme)) {
+          document.documentElement.dataset.theme = savedTheme;
+        }
       } catch { /* Storage may be disabled; CSS follows the system theme. */ }
     </script>
   </head>
