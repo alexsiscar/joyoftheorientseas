@@ -4,7 +4,7 @@ const themeButton = document.querySelector<HTMLButtonElement>("#theme")!;
 const themes = ["system", "light", "dark"];
 const labels = ["dapit-hapon ☀︎☽", "araw ☀︎", "gabi ☽"];
 function themeLabel() {
-  themeButton.textContent = `theme：${labels[themes.indexOf(document.documentElement.dataset.theme || "system")]}`;
+  themeButton.textContent = `${labels[themes.indexOf(document.documentElement.dataset.theme || "system")]}`;
 }
 themeLabel();
 themeButton.addEventListener("click", () => {
