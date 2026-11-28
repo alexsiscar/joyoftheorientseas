@@ -21,7 +21,7 @@ const posts = defineCollection({
     updated: z.coerce.date().optional(),
     draft: z.boolean().default(true),
     category: z
-        .enum(["tarot learning", "antique finds", "ninuno-hunting", "decolonizing"])
+        .enum(["tarot learning", "antique finds", "ninuno-hunting", "decolonizing", "everyday life"])
         .optional(),
     tags: z.array(z.string()).default([]),
   }),
