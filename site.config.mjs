@@ -1,10 +1,9 @@
 export default {
-  title: "我的书桌",
-  author: "写作者",
-  description: "写一点日常，也存放认真整理过的东西。",
-  // SITE_URL in the build environment takes precedence over this public origin.
+  title: "My Desk",
+  author: "joy",
+  description: "tarot learning 𖦹 antique finds 𖦹 ninuno-hunting",
   url: "",
-  lang: "zh-CN",
+  lang: "en",
   avatar: "/avatar.svg",
-  note: "慢慢写，慢慢读。",
+  note: "Take your time.",
 };
