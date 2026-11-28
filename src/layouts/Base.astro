@@ -31,22 +31,22 @@ const isPreview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !==
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">跳到内容</a>
+    <a class="skip" href="#main">Skip to Content</a>
     <header class="site-header" data-pagefind-ignore>
-      <nav class="nav shell" aria-label="主导航">
+      <nav class="nav shell" aria-label="Main Navigation">
         <a class="brand" href="/">{site.title}<span aria-hidden="true">.</span></a>
         <div class="nav-actions">
-          <button id="search-open" type="button" aria-haspopup="dialog">搜索</button>
+          <button id="search-open" type="button" aria-haspopup="dialog">Search</button>
           <details id="menu">
-            <summary>菜单</summary>
+            <summary>menu</summary>
             <div class="menu-links">
-              <a href="/">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a><a href="/friends/">友链</a>
+              <a href="/">posts</a><a href="/archive/">archive</a><a href="/about/">about</a>
               <a href="/rss.xml">RSS</a>
-              <button id="theme" type="button">主题：跟随系统</button>
+              <button id="theme" type="button">theme：follow system</button>
             </div>
           </details>
         </div>
-        <div class="desktop-links"><a href="/">文章</a><a href="/archive/">归档</a><a href="/about/">关于</a><a href="/friends/">友链</a></div>
+        <div class="desktop-links"><a href="/">posts</a><a href="/archive/">archive</a><a href="/about/">about</a>
       </nav>
     </header>
     <main id="main" class="shell" tabindex="-1"><slot /></main>
@@ -55,15 +55,15 @@ const isPreview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !==
       <span><a href="/rss.xml">RSS</a> <a href="https://github.com/Amiyadesi/astro-mizuki-blog-from-zero">Sayori Lite</a></span>
     </footer>
     <dialog id="search-dialog" aria-labelledby="search-heading">
-      <div class="dialog-header"><h2 id="search-heading">搜索文章</h2><form method="dialog"><button aria-label="关闭搜索">关闭</button></form></div>
-      <label for="search-input">关键词</label>
-      <input id="search-input" type="search" autocomplete="off" placeholder="输入想找的内容" />
-      <p id="search-status" role="status" aria-live="polite">输入关键词开始搜索。</p>
-      <button id="search-retry" type="button" hidden>重试</button>
+      <div class="dialog-header"><h2 id="search-heading">search posts</h2><form method="dialog"><button aria-label="close search">close</button></form></div>
+      <label for="search-input">keywords</label>
+      <input id="search-input" type="search" autocomplete="off" placeholder="what are you looking for" />
+      <p id="search-status" role="status" aria-live="polite">enter keywords to start search</p>
+      <button id="search-retry" type="button" hidden>try again</button>
       <ol id="search-results"></ol>
     </dialog>
-    <dialog id="image-dialog" aria-label="放大图片">
-      <form method="dialog"><button aria-label="关闭图片">关闭</button></form><img alt="" />
+    <dialog id="image-dialog" aria-label="enlarge image">
+      <form method="dialog"><button aria-label="close image">close</button></form><img alt="" />
     </dialog>
     <script src="../scripts/ui.ts"></script>
     <script src="../scripts/search.ts"></script>
