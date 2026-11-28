@@ -40,3 +40,14 @@ const structured = {
     </article>
   </div>
 </Base>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>(".prose a[href]");
+  for (const link of links) {
+    const url = new URL(link.href, window.location.origin);
+    if (url.origin !== window.location.origin) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+  }
+</script>
