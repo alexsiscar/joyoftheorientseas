@@ -2,9 +2,9 @@ export {};
 const menu = document.querySelector<HTMLDetailsElement>("#menu")!;
 const themeButton = document.querySelector<HTMLButtonElement>("#theme")!;
 const themes = ["system", "light", "dark"];
-const labels = ["跟随系统", "浅色", "深色"];
+const labels = ["system", "araw", "gabi"];
 function themeLabel() {
-  themeButton.textContent = `主题：${labels[themes.indexOf(document.documentElement.dataset.theme || "system")]}`;
+  themeButton.textContent = `theme：${labels[themes.indexOf(document.documentElement.dataset.theme || "system")]}`;
 }
 themeLabel();
 themeButton.addEventListener("click", () => {
@@ -37,7 +37,7 @@ for (const image of document.querySelectorAll<HTMLImageElement>(".prose img")) {
   if (image.closest("a")) continue;
   image.tabIndex = 0;
   image.setAttribute("role", "button");
-  image.setAttribute("aria-label", `放大图片：${image.alt}`);
+  image.setAttribute("aria-label", `enlarge image：${image.alt}`);
   const open = () => { enlarged.src = image.src; enlarged.alt = image.alt; imageDialog.showModal(); };
   image.addEventListener("click", open);
   image.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); } });
