@@ -11,5 +11,5 @@ mostly written in taglish.
 
 ## find me
 
-- [Tiktok](https://www.tiktok.com/@joyoftheorient){:target="_blank"}
-- [Instagram](https://www.instagram.com/joyoftheorientseas){:target="_blank"}
+- [Tiktok](https://www.tiktok.com/@joyoftheorient)
+- [Instagram](https://www.instagram.com/joyoftheorientseas)
