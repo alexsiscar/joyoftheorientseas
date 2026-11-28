@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env
+.env.*
+!.env.example
+*.log
+secrets/
+backups/
+.DS_Store
+.obsidian/workspace*.json
+.obsidian/plugins/
+.obsidian/community-plugins.json
+.obsidian/hotkeys.json
+.trash/
+.codex-tmp/
+# Local generated output left by the former scaffold.
+blog/
