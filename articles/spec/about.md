@@ -12,4 +12,5 @@ mostly written in taglish.
 
 ## find me
 
-drop your contact info here, and feel free to check out [mga kasama](/friends/) as well.
+- [Tiktok](https://www.tiktok.com/@joyoftheorient)
+- [Instagram](https://www.instagram.com/joyoftheorientseas)
