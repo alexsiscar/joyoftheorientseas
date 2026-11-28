@@ -1,14 +1,15 @@
 ---
-title: 关于
-description: 关于这张书桌和坐在这里的人。
+title: joy of the orient seas 𖦹
+description: a soft copy of the past, present, and future.
 ---
 
-你好，欢迎来到我的书桌。
+maligayang pagdating.
 
-这里用来写日常、记录学习，也留下一些想认真说的话。
+this is my quaint little island out on the vast sea that is the internet.
 
-把这几段换成你自己的介绍就好。站点名字、头像和简介在仓库根目录的 `site.config.mjs` 修改。
+musings include tarot learnings, antique finds, ninuno hunting (genealogy), and decolonizing.
+mostly written in taglish.
 
-## 找到我
+## find me
 
-把你的公开联系方式放在这里，也可以看看[我的朋友们](/friends/)。
+drop your contact info here, and feel free to check out [mga kasama](/friends/) as well.
