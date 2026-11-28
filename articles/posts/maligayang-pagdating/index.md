@@ -8,6 +8,8 @@ category: everyday life
 tags: [life]
 ---
 
+## Maligayang Pagdating
+
 The idea has always been to share knowledge and connect with people out of abundance and thirst for knowledge.
 
 And it's finally here. :)
