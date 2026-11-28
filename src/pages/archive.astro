@@ -2,10 +2,198 @@
 import Base from "../layouts/Base.astro";
 import PostList from "../components/PostList.astro";
 import { publishedPosts } from "../posts";
+
 const posts = await publishedPosts();
 const years = [...new Set(posts.map(post => post.data.published.getUTCFullYear()))];
+
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+  for (const rawTag of post.data.tags ?? []) {
+    const tag = String(rawTag).trim();
+    if (tag) {
+      tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+    }
+  }
+}
+
+const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 ---
+
 <Base title="archive">
-  <header class="page-heading"><h1>baul ☀︎☽ archive</h1><p class="meta">total of {posts.length} posts.</p></header>
-  {years.map(year => <section aria-label={`${year} posts`}><h2 class="year">{year}</h2><PostList posts={posts.filter(post => post.data.published.getUTCFullYear() === year)} /></section>)}
+  <header class="page-heading">
+    <h1>baul ☀︎☽ archive</h1>
+    <p class="meta">total of {posts.length} posts.</p>
+  </header>
+
+  {tags.length > 0 && (
+    <section class="archive-tags" aria-label="Tags">
+      <div class="archive-tags-heading">
+        <span class="archive-tags-bar" aria-hidden="true"></span>
+        <h2>tags</h2>
+      </div>
+      <div class="archive-tags-grid" role="group" aria-label="Filter archive by tag">
+        {tags.map(([tag, count]) => (
+          <button type="button" class="tag-pill" data-tag={tag} aria-pressed="false">
+            <span class="tag-name">{tag}</span>
+            <span class="tag-count">{count}</span>
+          </button>
+        ))}
+        <button type="button" class="tag-clear" id="clear-tag-filter" hidden>
+          show all
+        </button>
+      </div>
+    </section>
+  )}
+
+  <div id="archive-years">
+    {years.map(year => (
+      <section class="archive-year-section" data-year={year} aria-label={`${year} posts`}>
+        <h2 class="year">{year}</h2>
+        <div class="year-posts">
+          {posts
+            .filter(post => post.data.published.getUTCFullYear() === year)
+            .map(post => (
+              <div
+                class="archive-post-item"
+                data-tags={JSON.stringify((post.data.tags ?? []).map(t => String(t).trim()))}
+              >
+                <PostList posts={[post]} />
+              </div>
+            ))}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <script>
+    const pills = [...document.querySelectorAll<HTMLButtonElement>(".tag-pill")];
+    const clearBtn = document.getElementById("clear-tag-filter") as HTMLButtonElement | null;
+    const postItems = [...document.querySelectorAll<HTMLElement>(".archive-post-item")];
+    const yearSections = [...document.querySelectorAll<HTMLElement>(".archive-year-section")];
+
+    let activeTag: string | null = null;
+
+    function applyFilter() {
+      for (const pill of pills) {
+        const isSelected = activeTag !== null && pill.dataset.tag === activeTag;
+        pill.classList.toggle("is-active", isSelected);
+        pill.setAttribute("aria-pressed", String(isSelected));
+      }
+
+      if (clearBtn) {
+        clearBtn.hidden = activeTag === null;
+      }
+
+      for (const item of postItems) {
+        if (!activeTag) {
+          item.hidden = false;
+          continue;
+        }
+        const itemTags: string[] = JSON.parse(item.dataset.tags || "[]");
+        item.hidden = !itemTags.includes(activeTag);
+      }
+
+      for (const section of yearSections) {
+        const visiblePosts = section.querySelectorAll<HTMLElement>(".archive-post-item:not([hidden])");
+        section.hidden = visiblePosts.length === 0;
+      }
+    }
+
+    for (const pill of pills) {
+      pill.addEventListener("click", () => {
+        const clickedTag = pill.dataset.tag ?? null;
+        activeTag = activeTag === clickedTag ? null : clickedTag;
+        applyFilter();
+      });
+    }
+
+    clearBtn?.addEventListener("click", () => {
+      activeTag = null;
+      applyFilter();
+    });
+  </script>
+
+  <style>
+    .archive-tags {
+      margin: 1.5rem 0 2rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: 0.9rem;
+      border: 1px solid currentColor;
+      border-color: color-mix(in srgb, currentColor 14%, transparent);
+      background: color-mix(in srgb, currentColor 3%, transparent);
+    }
+
+    .archive-tags-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .archive-tags-bar {
+      width: 0.25rem;
+      height: 1.1rem;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: 0.85;
+    }
+
+    .archive-tags-heading h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .archive-tags-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .tag-pill,
+    .tag-clear {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.55rem 0.35rem 0.8rem;
+      border-radius: 0.65rem;
+      border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+      background: color-mix(in srgb, currentColor 5%, transparent);
+      color: inherit;
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tag-pill:hover,
+    .tag-clear:hover {
+      background: color-mix(in srgb, currentColor 10%, transparent);
+    }
+
+    .tag-pill.is-active {
+      background: currentColor;
+      color: var(--bg, #181a16);
+      border-color: transparent;
+    }
+
+    .tag-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.4rem;
+      height: 1.4rem;
+      padding: 0 0.35rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: color-mix(in srgb, currentColor 12%, transparent);
+    }
+
+    .tag-pill.is-active .tag-count {
+      background: color-mix(in srgb, currentColor 18%, transparent);
+    }
+
+    .tag-clear {
+      padding-inline: 0.75rem;
+      opacity: 0.8;
+    }
+  </style>
 </Base>
