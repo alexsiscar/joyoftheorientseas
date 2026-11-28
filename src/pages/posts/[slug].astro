@@ -29,7 +29,7 @@ const structured = {
         <p class="meta"><time datetime={dateText(post.data.published)}>{dateText(post.data.published)}</time>{post.data.category && <span>{post.data.category}</span>}</p>
         <h1 data-pagefind-meta="title">{post.data.title}</h1>
         {post.data.description && <p class="dek">{post.data.description}</p>}
-        {post.data.updated && <p class="meta">updated on <time datetime={dateText(post.data.updated)}>{dateText(post.data.updated)}</time></p>}
+        {post.data.updated && <p class="meta">updated on<time datetime={dateText(post.data.updated)}>{dateText(post.data.updated)}</time></p>}
       </header>
       <div class="prose"><Content /></div>
       {post.data.tags.length > 0 && <p class="tags" data-pagefind-ignore>{post.data.tags.map(tag => <span>#{tag}</span>)}</p>}
