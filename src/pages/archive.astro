@@ -6,6 +6,6 @@ const posts = await publishedPosts();
 const years = [...new Set(posts.map(post => post.data.published.getUTCFullYear()))];
 ---
 <Base title="baul ☀︎☽ archive">
-  <header class="page-heading"><h1>archive</h1><p class="meta">total of {posts.length} posts。</p></header>
+  <header class="page-heading"><h1>archive</h1><p class="meta">total of {posts.length} posts.</p></header>
   {years.map(year => <section aria-label={`${year} posts`}><h2 class="year">{year}</h2><PostList posts={posts.filter(post => post.data.published.getUTCFullYear() === year)} /></section>)}
 </Base>
