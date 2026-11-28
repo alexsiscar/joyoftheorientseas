@@ -24,8 +24,8 @@ async function search() {
   const term = input.value.trim();
   results.replaceChildren();
   retry.hidden = true;
-  if (!term) { status.textContent = "输入关键词开始搜索。"; return; }
-  status.textContent = "正在搜索…";
+  if (!term) { status.textContent = "enter keywords to start searching"; return; }
+  status.textContent = "searching...";
   try {
     const engine = await load();
     const response = await engine.search(term);
@@ -42,10 +42,10 @@ async function search() {
       item.append(link, excerpt);
       results.append(item);
     }
-    status.textContent = response.results.length ? `找到 ${response.results.length} 篇，最多显示 20 篇。` : "没有找到，换个关键词试试。";
+    status.textContent = response.results.length ? `found ${response.results.length} items，up to 20 items can be displayed.` : "nothing found; try a different keyword.";
   } catch {
     if (current !== generation || !dialog.open) return;
-    status.textContent = "搜索加载失败。请重试；本地需先构建再预览。";
+    status.textContent = "search failed to load, please try again. the project must be built locally before it can be previewed.";
     retry.hidden = false;
   }
 }
@@ -62,11 +62,11 @@ async function warm() {
   try {
     await load();
     if (current === generation && dialog.open) {
-      status.textContent = "输入关键词开始搜索。";
+      status.textContent = "enter keywords to start searching.";
       if (input.value.trim()) void search();
     }
   } catch {
-    if (current === generation && dialog.open) { status.textContent = "搜索加载失败，请重试。"; retry.hidden = false; }
+    if (current === generation && dialog.open) { status.textContent = "search failed to load, please try again."; retry.hidden = false; }
   }
 }
 retry.addEventListener("click", () => { void warm(); });
