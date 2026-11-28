@@ -23,19 +23,19 @@ const structured = {
 <Base title={post.data.title} description={post.data.description} article>
   <script type="application/ld+json" set:html={JSON.stringify(structured).replace(/</g, "\\u003c")} />
   <div class="reading-layout">
-    {toc.length > 0 && <aside class="toc" data-pagefind-ignore><details id="toc"><summary>文章目录</summary><nav aria-label="文章目录"><ol>{toc.map(heading => <li class:list={[{ sub: heading.depth === 3 }]}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav></details></aside>}
+    {toc.length > 0 && <aside class="toc" data-pagefind-ignore><details id="toc"><summary>in this post</summary><nav aria-label="in this post"><ol>{toc.map(heading => <li class:list={[{ sub: heading.depth === 3 }]}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav></details></aside>}
     <article data-pagefind-body>
       <header class="page-heading">
         <p class="meta"><time datetime={dateText(post.data.published)}>{dateText(post.data.published)}</time>{post.data.category && <span>{post.data.category}</span>}</p>
         <h1 data-pagefind-meta="title">{post.data.title}</h1>
         {post.data.description && <p class="dek">{post.data.description}</p>}
-        {post.data.updated && <p class="meta">更新于 <time datetime={dateText(post.data.updated)}>{dateText(post.data.updated)}</time></p>}
+        {post.data.updated && <p class="meta">updated on <time datetime={dateText(post.data.updated)}>{dateText(post.data.updated)}</time></p>}
       </header>
       <div class="prose"><Content /></div>
       {post.data.tags.length > 0 && <p class="tags" data-pagefind-ignore>{post.data.tags.map(tag => <span>#{tag}</span>)}</p>}
-      <nav class="post-navigation" aria-label="前后文章" data-pagefind-ignore>
-        {newer ? <a href={`/posts/${newer.id}/`}>较新一篇<br />{newer.data.title}</a> : <span />}
-        {older ? <a href={`/posts/${older.id}/`}>较早一篇<br />{older.data.title}</a> : <span />}
+      <nav class="post-navigation" aria-label="other posts" data-pagefind-ignore>
+        {newer ? <a href={`/posts/${newer.id}/`}>newer post<br />{newer.data.title}</a> : <span />}
+        {older ? <a href={`/posts/${older.id}/`}>older post<br />{older.data.title}</a> : <span />}
       </nav>
     </article>
   </div>
