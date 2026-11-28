@@ -1,37 +1,23 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { dateText } from "../posts";
-
-interface Props {
-  posts: CollectionEntry<"posts">[];
-}
-
+interface Props { posts: CollectionEntry<"posts">[]; }
 const { posts } = Astro.props;
 ---
-
-<ul class="post-list">
-  {posts.map((post) => (
-    <li class="post-item">
-      <h3>
-        <a href={`/posts/${post.id}/`}>{post.data.title}</a>
-      </h3>
-      {post.data.description && <p class="excerpt">{post.data.description}</p>}
-      <p class="meta">
-        <time datetime={post.data.published.toISOString()}>
-          {dateText(post.data.published)}
-        </time>
-        {post.data.category && (
-          <>
-            {" · "}
-            <a
-              class="post-category-link"
-              href={`/archive/?category=${encodeURIComponent(post.data.category)}`}
-            >
-              {post.data.category}
-            </a>
-          </>
-        )}
-      </p>
-    </li>
-  ))}
-</ul>
+<ol class="post-list">
+  {posts.map(post => <li>
+    <h2><a href={`/posts/${post.id}/`}>{post.data.title}</a></h2>
+    <p class="meta">
+      <time datetime={dateText(post.data.published)}>{dateText(post.data.published)}</time>
+      {post.data.category && (
+        <>
+          {" · "}
+          <a class="post-category-link" href={`/archive/?category=${encodeURIComponent(post.data.category)}`}>
+            {post.data.category}
+          </a>
+        </>
+      )}
+    </p>
+    {post.data.description && <p class="excerpt">{post.data.description}</p>}
+  </li>)}
+</ol>
