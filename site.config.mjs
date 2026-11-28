@@ -1,9 +1,9 @@
 export default {
-  title: "My Desk",
+  title: "joy of the orient seas",
   author: "joy",
-  description: "tarot learning 𖦹 antique finds 𖦹 ninuno-hunting",
+  description: "tarot learning 𖦹 antique finds 𖦹 ninuno-hunting 𖦹 decolonizing",
   url: "",
   lang: "en",
   avatar: "/avatar.svg",
-  note: "of the orient seas.",
+  note: "",
 };
