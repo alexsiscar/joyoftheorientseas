@@ -26,7 +26,7 @@ const posts = defineCollection({
 });
 
 const pages = defineCollection({
-  loader: glob({ base: "./articles/spec", pattern: "{about,friends}.md" }),
+  loader: glob({ base: "./articles/spec", pattern: "{about,links}.md" }),
   schema: z.object({ title: z.string().min(1), description: z.string().default("") }),
 });
 
