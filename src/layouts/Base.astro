@@ -26,7 +26,7 @@ const isPreview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !==
     <script is:inline>
       try {
         const theme = localStorage.getItem("theme");
-        document.documentElement.dataset.theme = theme === "araw" || theme === "gabi" ? theme : "system";
+        document.documentElement.dataset.theme = theme === "araw" || theme === "gabi" ? theme : "dapit-hapon";
       } catch { /* Storage may be disabled; CSS follows the system theme. */ }
     </script>
   </head>
@@ -36,7 +36,7 @@ const isPreview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !==
       <nav class="nav shell" aria-label="Main Navigation">
         <a class="brand" href="/">{site.title}<span aria-hidden="true">.</span></a>
         <div class="nav-actions">
-          <button id="search-open" type="button" aria-haspopup="dialog">Search</button>
+          <button id="search-open" type="button" aria-haspopup="dialog">search</button>
           <details id="menu">
             <summary>menu</summary>
             <div class="menu-links">
@@ -51,13 +51,13 @@ const isPreview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !==
     </header>
     <main id="main" class="shell" tabindex="-1"><slot /></main>
     <footer class="site-footer shell" data-pagefind-ignore>
-      <span>© {new Date().getUTCFullYear()} {site.author}</span>
+      <span>© {new Date().getUTCFullYear()} {site.title}</span>
       <span><a href="/rss.xml">RSS</a> <a href="https://github.com/Amiyadesi/astro-mizuki-blog-from-zero">Sayori Lite</a></span>
     </footer>
     <dialog id="search-dialog" aria-labelledby="search-heading">
       <div class="dialog-header"><h2 id="search-heading">search posts</h2><form method="dialog"><button aria-label="close search">close</button></form></div>
       <label for="search-input">keywords</label>
-      <input id="search-input" type="search" autocomplete="off" placeholder="what are you looking for" />
+      <input id="search-input" type="search" autocomplete="off" placeholder="anong hanap mo? what are you looking for?" />
       <p id="search-status" role="status" aria-live="polite">enter keywords to start search</p>
       <button id="search-retry" type="button" hidden>try again</button>
       <ol id="search-results"></ol>
