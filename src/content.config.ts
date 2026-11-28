@@ -20,7 +20,9 @@ const posts = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     draft: z.boolean().default(true),
-    category: z.string().default(""),
+    category: z
+        .enum(["tarot learning", "antique finds", "ninuno-hunting", "decolonizing"])
+        .optional(),
     tags: z.array(z.string()).default([]),
   }),
 });
