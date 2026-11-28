@@ -45,6 +45,12 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeC
     </section>
   )}
 
+  <!-- #2: Active category banner right above #archive-years -->
+  <p class="meta" id="active-category-banner" hidden>
+    category: <strong id="active-category-name"></strong> ·{" "}
+    <button type="button" id="clear-category-filter" class="tag-clear">show all</button>
+  </p>
+
   <div id="archive-years">
     {years.map(year => (
       <section class="archive-year-section" data-year={year} aria-label={`${year} posts`}>
@@ -53,8 +59,10 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeC
           {posts
             .filter(post => post.data.published.getUTCFullYear() === year)
             .map(post => (
+              <!-- #1: Added data-category attribute to each post item -->
               <div
                 class="archive-post-item"
+                data-category={post.data.category ?? ""}
                 data-tags={JSON.stringify((post.data.tags ?? []).map(t => String(t).trim()))}
               >
                 <PostList posts={[post]} />
@@ -65,32 +73,42 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeC
     ))}
   </div>
 
+  <!-- #3: Updated script to read ?category= and combine tag + category filtering -->
   <script>
+    const params = new URLSearchParams(window.location.search);
+    let activeCategory: string | null = params.get("category");
+    let activeTag: string | null = null;
+
     const pills = [...document.querySelectorAll<HTMLButtonElement>(".tag-pill")];
-    const clearBtn = document.getElementById("clear-tag-filter") as HTMLButtonElement | null;
+    const clearTagBtn = document.getElementById("clear-tag-filter") as HTMLButtonElement | null;
+    const clearCatBtn = document.getElementById("clear-category-filter") as HTMLButtonElement | null;
+    const catBanner = document.getElementById("active-category-banner");
+    const catName = document.getElementById("active-category-name");
     const postItems = [...document.querySelectorAll<HTMLElement>(".archive-post-item")];
     const yearSections = [...document.querySelectorAll<HTMLElement>(".archive-year-section")];
 
-    let activeTag: string | null = null;
-
     function applyFilter() {
+      if (catBanner && catName) {
+        catBanner.hidden = !activeCategory;
+        catName.textContent = activeCategory ?? "";
+      }
+
       for (const pill of pills) {
         const isSelected = activeTag !== null && pill.dataset.tag === activeTag;
         pill.classList.toggle("is-active", isSelected);
         pill.setAttribute("aria-pressed", String(isSelected));
       }
 
-      if (clearBtn) {
-        clearBtn.hidden = activeTag === null;
+      if (clearTagBtn) {
+        clearTagBtn.hidden = activeTag === null;
       }
 
       for (const item of postItems) {
-        if (!activeTag) {
-          item.hidden = false;
-          continue;
-        }
         const itemTags: string[] = JSON.parse(item.dataset.tags || "[]");
-        item.hidden = !itemTags.includes(activeTag);
+        const itemCategory = item.dataset.category || "";
+        const matchesTag = !activeTag || itemTags.includes(activeTag);
+        const matchesCategory = !activeCategory || itemCategory === activeCategory;
+        item.hidden = !(matchesTag && matchesCategory);
       }
 
       for (const section of yearSections) {
@@ -107,10 +125,20 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeC
       });
     }
 
-    clearBtn?.addEventListener("click", () => {
+    clearTagBtn?.addEventListener("click", () => {
       activeTag = null;
       applyFilter();
     });
+
+    clearCatBtn?.addEventListener("click", () => {
+      activeCategory = null;
+      const url = new URL(window.location.href);
+      url.searchParams.delete("category");
+      window.history.replaceState({}, "", url);
+      applyFilter();
+    });
+
+    applyFilter();
   </script>
 
   <style>
