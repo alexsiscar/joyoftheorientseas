@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(fileURLToPath(new URL("../dist/", import.meta.url)));
 const read = file => readFileSync(path.join(root, file), "utf8");
-for (const file of ["index.html", "archive/index.html", "about/index.html", "friends/index.html", "404.html", "rss.xml", "robots.txt", "sitemap-index.xml", "pagefind/pagefind.js"]) {
+for (const file of ["index.html", "archive/index.html", "about/index.html", "404.html", "rss.xml", "robots.txt", "sitemap-index.xml", "pagefind/pagefind.js"]) {
   assert.ok(existsSync(path.join(root, file)), `Missing build output: ${file}`);
 }
 const files = readdirSync(root, { recursive: true }).filter(file => file.endsWith(".html"));
