@@ -1,6 +1,6 @@
 export default {
   title: "joy of the orient seas",
-  author: "joy ⛲️",
+  author: "joyoftheorientseas",
   description: "tarot learning 𖦹 antique finds 𖦹 ninuno-hunting 𖦹 decolonizing",
   url: "",
   lang: "en",
