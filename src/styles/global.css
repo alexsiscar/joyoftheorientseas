@@ -1,12 +1,12 @@
 :root {
 	color-scheme: light;
-	--bg: #f1fbfc;
+	--bg: #ebf6f7;
 	--paper: #ffffff;
-	--ink: #0d2b36;
-	--muted: #4b7482;
-	--olive: #0c8b89;
-	--coral: #d96b88;
-	--line: #c7e6ea;
+	--ink: #07222b;
+	--muted: #3b636e;
+	--olive: #076b6e;
+	--coral: #e388a6;
+	--line: #b9dfe4;
 	--header-height: 64px;
 }
 :root[data-theme="dark"] {
@@ -16,7 +16,7 @@
 	--ink: #e4f5f8;
 	--muted: #8ab8c7;
 	--olive: #3ce0d0;
-	--coral: #f7a4b8;
+	--coral: #f5b8d0;
 	--line: #1b4257;
 }
 @media (prefers-color-scheme: dark) {
@@ -27,7 +27,7 @@
 		--ink: #e4f5f8;
 		--muted: #8ab8c7;
 		--olive: #3ce0d0;
-		--coral: #f7a4b8;
+		--coral: #f5b8d0;
 		--line: #1b4257;
 	}
 }
@@ -307,4 +307,34 @@ main {
 	margin: 2em 0 0.6em;
 }
 .prose h3 {
-	font-size
+	font-size: 1.15em;
+	margin: 1.7em 0 0.5em;
+}
+.prose :is(h2, h3, h4) {
+	scroll-margin-top: calc(var(--header-height) + 4rem);
+}
+.prose :is(ul, ol) {
+	padding-left: 1.6em;
+}
+.prose li {
+	margin: 0.25em 0;
+}
+.prose blockquote {
+	margin: 1.2em 0;
+	padding: 0.2em 1em;
+	border-left: 3px solid var(--olive);
+	color: var(--muted);
+}
+.prose img {
+	display: block;
+	max-width: min(100%, 42rem);
+	max-height: 32rem;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	margin: 1.4rem auto;
+	border-radius: 0.4rem;
+	cursor: zoom-in;
+}
+.prose table {
+	display
