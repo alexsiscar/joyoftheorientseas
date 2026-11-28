@@ -46,7 +46,7 @@ const isPreview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !==
             </div>
           </details>
         </div>
-        <div class="desktop-links"><a href="/">posts</a><a href="/archive/">archive</a><a href="/about/">about</a>
+        <div class="desktop-links"><a href="/">posts</a><a href="/archive/">archive</a><a href="/about/">about</a></div>
       </nav>
     </header>
     <main id="main" class="shell" tabindex="-1"><slot /></main>
@@ -67,5 +67,15 @@ const isPreview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !==
     </dialog>
     <script src="../scripts/ui.ts"></script>
     <script src="../scripts/search.ts"></script>
+    <script>
+      const externalLinks = document.querySelectorAll<HTMLAnchorElement>("main a[href]");
+      for (const link of externalLinks) {
+        const url = new URL(link.href, window.location.origin);
+        if (url.origin !== window.location.origin) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+      }
+    </script>
   </body>
 </html>
