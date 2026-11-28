@@ -26,7 +26,7 @@ const isPreview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !==
     <script is:inline>
       try {
         const theme = localStorage.getItem("theme");
-        document.documentElement.dataset.theme = theme === "araw" || theme === "gabi" ? theme : "dapit-hapon";
+        document.documentElement.dataset.theme = theme === "araw" || theme === "gabi" ? theme === "dapit-hapon";
       } catch { /* Storage may be disabled; CSS follows the system theme. */ }
     </script>
   </head>
