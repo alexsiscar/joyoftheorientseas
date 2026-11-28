@@ -5,5 +5,5 @@ export default {
   url: "",
   lang: "en",
   avatar: "/avatar.svg",
-  note: "Take your time.",
+  note: "of the orient seas.",
 };
