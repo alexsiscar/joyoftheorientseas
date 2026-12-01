@@ -11,5 +11,7 @@ mostly written in taglish.
 
 ## find me
 
+- [Substack](https://substack.com/@joyoftheorientseas)
 - [Tiktok](https://www.tiktok.com/@joyoftheorient)
 - [Instagram](https://www.instagram.com/joyoftheorientseas)
+
